@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primeesix - Jersey Custom Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+        }
+        header {
+            background-color: #000;
+            color: #fff;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+        }
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #4B0082;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            position: absolute;
+            right: 0;
+        }
+        nav ul li {
+            margin-left: 2rem;
+        }
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: #4B0082;
+        }
+        .hero {
+            background: linear-gradient(135deg, #000 0%, #333 100%);
+            color: #fff;
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .hero-logo {
+            width: 150px;
+            height: auto;
+            margin-bottom: 1rem;
+            filter: brightness(0) invert(1); /* Membuat logo putih jika asli hitam, sesuaikan jika perlu */
+        }
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #4B0082;
+        }
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #4B0082;
+            color: #fff;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #6A0DAD;
+        }
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .about {
+            text-align: center;
+            background-color: #f9f9f9;
+        }
+        .about h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #000;
+        }
+        .about p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .services {
+            background-color: #fff;
+        }
+        .services h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #000;
+        }
+        .services .cards {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .card {
+            background-color: #000;
+            color: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            width: 30%;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+        }
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #4B0082;
+        }
+        .gallery {
+            background-color: #f9f9f9;
+            text-align: center;
+        }
+        .gallery h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #000;
+        }
+        .gallery .images {
+            display: flex;
+            overflow: hidden;
+            width: 100%;
+        }
+        .gallery .images .scroll-container {
+            display: flex;
+            animation: scroll 25s linear infinite;
+        }
+        .gallery img {
+            flex-shrink: 0;
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            margin-right: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        .contact {
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+        }
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #4B0082;
+        }
+        .contact p {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 1rem 0;
+        }
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
+            .hero-logo {
+                width: 100px;
+            }
+            .card {
+                width: 100%;
+            }
+            nav ul {
+                display: none;
+            }
+            nav .logo {
+                position: static;
+                transform: none;
+                left: auto;
+            }
+            .gallery img {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Primeesix</div>
+            <ul>
+                <li><a href="#about">Tentang Kami</a></li>
+                <li><a href="#services">Layanan Kami</a></li>
+                <li><a href="#gallery">Galeri Produk</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <img src="" alt="Logo Primeesix" class="hero-logo">
+        <h1>Primeesix</h1>
+        <p>Buat jersey custom keren, nyaman, dan sesuai gaya tim kamu.</p>
+        <a href="https://wa.me/6283873949944?text=Halo%20Primeesix,%20saya%20ingin%20pesan%20jersey%20custom." class="btn">Pesan Sekarang</a>
+    </section>
+
+    <section id="about" class="about">
+        <h2>Tentang Kami</h2>
+        <p>Primeesix menerima pesanan jersey custom berkualitas tinggi dengan bahan nyaman, sablon kuat, dan desain bebas sesuai permintaan pelanggan. Kami berkomitmen untuk memberikan produk premium yang memenuhi kebutuhan tim olahraga Anda.</p>
+    </section>
+
+    <section id="services" class="services">
+        <h2>Layanan Kami</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Desain Bebas</h3>
+                <p>Kami menerima desain custom sesuai keinginan Anda, dari logo tim hingga detail personal.</p>
+            </div>
+            <div class="card">
+                <h3>Bahan Premium</h3>
+                <p>Gunakan bahan berkualitas tinggi yang nyaman dipakai selama aktivitas olahraga intens.</p>
+            </div>
+            <div class="card">
+                <h3>Pengiriman Cepat</h3>
+                <p>Pesanan Anda akan dikirim dengan cepat dan aman ke alamat tujuan.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <h2>Galeri Produk</h2>
+        <div class="images">
+            <div class="scroll-container">
+                <img src="" alt="Jersey Custom 1">
+                <img src="" alt="Jersey Custom 2">
+                <img src="" alt="Jersey Custom 3">
+                <img src="" alt="Jersey Custom 4">
+                <img src="" alt="Jersey Custom 5">
+                <img src="" alt="Jersey Custom 6">
+                <img src="" alt="Jersey Custom 7">
+                <img src="" alt="Jersey Custom 8">
+                <img src="" alt="Jersey Custom 9">
+                <img src="" alt="Jersey Custom 10">
+                <img src="" alt="Jersey Custom 11">
+                <img src="" alt="Jersey Custom 12">
+                <!-- Duplikasi untuk loop -->
+                <img src="" alt="Jersey Custom 1">
+                <img src="" alt="Jersey Custom 2">
+                <img src="" alt="Jersey Custom 3">
+                <img src="" alt="Jersey Custom 4">
+                <img src="" alt="Jersey Custom 5">
+                <img src="" alt="Jersey Custom 6">
+                <img src="" alt="Jersey Custom 7">
+                <img src="" alt="Jersey Custom 8">
+                <img src="" alt="Jersey Custom 9">
+                <img src="" alt="Jersey Custom 10">
+                <img src="" alt="Jersey Custom 11">
+                <img src="" alt="Jersey Custom 12">
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Kontak</h2>
+        <p>Alamat: Jl. Sederhana No. 45A</p>
+        <p>Nomor WhatsApp: 0838-7394-9944</p>
+        <a href="https://wa.me/6283873949944?text=Halo%20Primeesix,%20saya%20ingin%20pesan%20jersey%20custom." class="btn">Chat Sekarang</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Primeesix. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
